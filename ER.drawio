@@ -1,0 +1,164 @@
+<mxfile host="app.diagrams.net" pages="3">
+  <diagram name="Заказы" id="Sy49Wrf0QaOyxglzV7OQ">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="5j4Eepok1g_2sFi1-ypd-1" parent="1" style="whiteSpace=wrap;html=1;align=left;" value="&lt;div&gt;customers&lt;/div&gt;&lt;div&gt;id VARCHAR(32) PK&lt;/div&gt;&lt;div&gt;name VARCHAR(200) NOT NULL&lt;/div&gt;&lt;div&gt;inn VARCHAR(32)&lt;/div&gt;&lt;div&gt;address VARCHAR(300)&lt;/div&gt;&lt;div&gt;phone VARCHAR(80)&lt;/div&gt;&lt;div&gt;kind VARCHAR(80)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="109" width="194" x="860" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="5j4Eepok1g_2sFi1-ypd-2" parent="1" style="whiteSpace=wrap;html=1;align=left;" value="&lt;div&gt;orders&lt;/div&gt;&lt;div&gt;id INT AI PK&lt;/div&gt;&lt;div&gt;customer_id VARCHAR(32) NOT NULL FK&lt;/div&gt;&lt;div&gt;created_by INT NOT NULL FK&lt;/div&gt;&lt;div&gt;status ENUM(&#39;Новый&#39;,&#39;В производстве&#39;,&#39;Завершён&#39;) NOT NULL DEFAULT &#39;Новый&#39;&lt;/div&gt;&lt;div&gt;created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP&lt;/div&gt;&lt;div&gt;FK customer_id → customers.id&lt;/div&gt;&lt;div&gt;FK created_by → users.id&lt;/div&gt;" vertex="1">
+          <mxGeometry height="130" width="460" x="880" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="5j4Eepok1g_2sFi1-ypd-3" parent="1" style="whiteSpace=wrap;html=1;align=left;" value="&lt;div&gt;products&lt;/div&gt;&lt;div&gt;id INT PK&lt;/div&gt;&lt;div&gt;code VARCHAR(40) NOT NULL UNIQUE&lt;/div&gt;&lt;div&gt;name VARCHAR(200) NOT NULL&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="250" x="870" y="1060" as="geometry" />
+        </mxCell>
+        <mxCell id="5j4Eepok1g_2sFi1-ypd-4" parent="1" style="whiteSpace=wrap;html=1;align=left;" value="&lt;div&gt;order_lines&lt;/div&gt;&lt;div&gt;order_id INT PK FK&lt;/div&gt;&lt;div&gt;product_id INT PK FK&lt;/div&gt;&lt;div&gt;quantity INT NOT NULL CHECK(quantity&amp;gt;0)&lt;/div&gt;&lt;div&gt;PK (order_id, product_id)&lt;/div&gt;&lt;div&gt;FK order_id → orders.id ON DELETE CASCADE&lt;/div&gt;&lt;div&gt;FK product_id → products.id&lt;/div&gt;" vertex="1">
+          <mxGeometry height="200" width="300" x="1260" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="5j4Eepok1g_2sFi1-ypd-5" parent="1" style="whiteSpace=wrap;html=1;align=left;" value="&lt;div&gt;production_orders&lt;/div&gt;&lt;div&gt;id INT AI PK&lt;/div&gt;&lt;div&gt;order_id INT NOT NULL UNIQUE FK&lt;/div&gt;&lt;div&gt;launch_date DATE NOT NULL&lt;/div&gt;&lt;div&gt;department VARCHAR(160) NOT NULL&lt;/div&gt;&lt;div&gt;FK order_id → orders.id&lt;/div&gt;" vertex="1">
+          <mxGeometry height="130" width="310" x="1240" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="Ej4-DkaNkjZTnXZm1tDH-4" edge="1" parent="1" source="5j4Eepok1g_2sFi1-ypd-1" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.25;exitDx=0;exitDy=0;" target="5j4Eepok1g_2sFi1-ypd-2" value="">
+          <mxGeometry height="100" relative="1" width="100" x="0.027" as="geometry">
+            <mxPoint x="1054" y="972.25" as="sourcePoint" />
+            <mxPoint x="1340" y="729.9999999999998" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Ej4-DkaNkjZTnXZm1tDH-5" connectable="0" parent="Ej4-DkaNkjZTnXZm1tDH-4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="1 : N · customer_id" vertex="1">
+          <mxGeometry relative="1" x="-0.0754" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Ej4-DkaNkjZTnXZm1tDH-9" edge="1" parent="1" source="5j4Eepok1g_2sFi1-ypd-2" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.75;exitDx=0;exitDy=0;" target="5j4Eepok1g_2sFi1-ypd-4" value="">
+          <mxGeometry height="100" relative="1" width="100" x="-0.0532" as="geometry">
+            <mxPoint x="640" y="250" as="sourcePoint" />
+            <mxPoint x="740" y="150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Ej4-DkaNkjZTnXZm1tDH-10" connectable="0" parent="Ej4-DkaNkjZTnXZm1tDH-9" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="1 : N · order_id" vertex="1">
+          <mxGeometry relative="1" x="0.0211" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Ej4-DkaNkjZTnXZm1tDH-11" edge="1" parent="1" source="5j4Eepok1g_2sFi1-ypd-3" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.15;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="5j4Eepok1g_2sFi1-ypd-4" value="">
+          <mxGeometry height="100" relative="1" width="100" x="0.0017" as="geometry">
+            <mxPoint x="230" y="390" as="sourcePoint" />
+            <mxPoint x="330" y="290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Ej4-DkaNkjZTnXZm1tDH-12" connectable="0" parent="Ej4-DkaNkjZTnXZm1tDH-11" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="1 : N · product_id" vertex="1">
+          <mxGeometry relative="1" x="-0.2198" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Ej4-DkaNkjZTnXZm1tDH-13" edge="1" parent="1" source="5j4Eepok1g_2sFi1-ypd-2" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;endArrow=ERoneToMany;startArrow=ERmandOne;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.25;exitDx=0;exitDy=0;" target="5j4Eepok1g_2sFi1-ypd-5" value="">
+          <mxGeometry height="100" relative="1" width="100" as="geometry">
+            <mxPoint x="970" y="542.5" as="sourcePoint" />
+            <mxPoint x="1210" y="510" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Ej4-DkaNkjZTnXZm1tDH-14" connectable="0" parent="Ej4-DkaNkjZTnXZm1tDH-13" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="1 : 0..1 · order_id (UNIQUE)" vertex="1">
+          <mxGeometry relative="1" x="-0.0774" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="YM_dNl-B8j6uUkr-8xtu" name="Спецификации">
+    <mxGraphModel dx="1437" dy="795" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Mq5OKz7InuVFqaTG1vBD-4" parent="1" style="whiteSpace=wrap;html=1;align=left;" value="&lt;div&gt;products&lt;/div&gt;&lt;div&gt;id INT PK&lt;/div&gt;&lt;div&gt;code VARCHAR(40) NOT NULL UNIQUE&lt;/div&gt;&lt;div&gt;name VARCHAR(200) NOT NULL&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="250" x="50" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="Mq5OKz7InuVFqaTG1vBD-5" parent="1" style="whiteSpace=wrap;html=1;align=left;" value="&lt;div&gt;material_norms&lt;/div&gt;&lt;div&gt;product_id INT PK FK&lt;/div&gt;&lt;div&gt;material_id INT PK FK&lt;/div&gt;&lt;div&gt;norm DECIMAL(14,6) NOT NULL CHECK(norm&amp;gt;0)&lt;/div&gt;&lt;div&gt;PK (product_id, material_id)&lt;/div&gt;&lt;div&gt;FK product_id → products.id&lt;/div&gt;&lt;div&gt;FK material_id → materials.id&lt;/div&gt;" vertex="1">
+          <mxGeometry height="140" width="230" x="460" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="Mq5OKz7InuVFqaTG1vBD-6" parent="1" style="whiteSpace=wrap;html=1;align=left;" value="&lt;div&gt;operation_norms&lt;/div&gt;&lt;div&gt;product_id INT PK FK&lt;/div&gt;&lt;div&gt;operation_id INT PK FK&lt;/div&gt;&lt;div&gt;hours DECIMAL(14,6) NOT NULL CHECK(hours&amp;gt;0)&lt;/div&gt;&lt;div&gt;PK (product_id, operation_id)&lt;/div&gt;&lt;div&gt;FK product_id → products.id&lt;/div&gt;&lt;div&gt;FK operation_id → operations.id&lt;/div&gt;" vertex="1">
+          <mxGeometry height="130" width="220" x="570" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="Mq5OKz7InuVFqaTG1vBD-7" parent="1" style="whiteSpace=wrap;html=1;align=left;" value="&lt;div&gt;materials&lt;/div&gt;&lt;div&gt;id INT PK&lt;/div&gt;&lt;div&gt;name VARCHAR(200) NOT NULL&lt;/div&gt;&lt;div&gt;unit VARCHAR(30) NOT NULL&lt;/div&gt;&lt;div&gt;price DECIMAL(14,4) NOT NULL CHECK(price&amp;gt;=0)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="220" x="20" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="Mq5OKz7InuVFqaTG1vBD-8" parent="1" style="whiteSpace=wrap;html=1;align=left;" value="&lt;div&gt;operations&lt;/div&gt;&lt;div&gt;id INT PK&lt;/div&gt;&lt;div&gt;name VARCHAR(200) NOT NULL&lt;/div&gt;&lt;div&gt;rate_hour DECIMAL(14,4) NOT NULL CHECK(rate_hour&amp;gt;=0)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="220" x="300" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="Pl8Seych6Xkox5dGPjWd-1" edge="1" parent="1" source="Mq5OKz7InuVFqaTG1vBD-4" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" target="Mq5OKz7InuVFqaTG1vBD-5" value="">
+          <mxGeometry height="100" relative="1" width="100" as="geometry">
+            <mxPoint x="340" y="430" as="sourcePoint" />
+            <mxPoint x="400" y="380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Pl8Seych6Xkox5dGPjWd-4" connectable="0" parent="Pl8Seych6Xkox5dGPjWd-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="1 : N · product_id" vertex="1">
+          <mxGeometry relative="1" x="-0.0377" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Pl8Seych6Xkox5dGPjWd-2" edge="1" parent="1" source="Mq5OKz7InuVFqaTG1vBD-4" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.005;entryY=0.341;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=1;exitDx=0;exitDy=0;" target="Mq5OKz7InuVFqaTG1vBD-6" value="">
+          <mxGeometry height="100" relative="1" width="100" x="0.0138" as="geometry">
+            <mxPoint x="321.9" y="429.9999999999999" as="sourcePoint" />
+            <mxPoint x="459.9999999999999" y="378.67999999999995" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Pl8Seych6Xkox5dGPjWd-5" connectable="0" parent="Pl8Seych6Xkox5dGPjWd-2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="1 : N · product_id" vertex="1">
+          <mxGeometry relative="1" x="0.0783" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Pl8Seych6Xkox5dGPjWd-3" edge="1" parent="1" source="Mq5OKz7InuVFqaTG1vBD-7" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1.006;exitY=0.124;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.009;entryY=0.32;entryDx=0;entryDy=0;entryPerimeter=0;" target="Mq5OKz7InuVFqaTG1vBD-5" value="">
+          <mxGeometry height="100" relative="1" width="100" as="geometry">
+            <mxPoint x="350" y="585" as="sourcePoint" />
+            <mxPoint x="450" y="485" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Pl8Seych6Xkox5dGPjWd-7" connectable="0" parent="Pl8Seych6Xkox5dGPjWd-3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="1 : N · material_id" vertex="1">
+          <mxGeometry relative="1" x="0.0034" y="-2" as="geometry">
+            <mxPoint x="44" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Pl8Seych6Xkox5dGPjWd-6" edge="1" parent="1" source="Mq5OKz7InuVFqaTG1vBD-8" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="Mq5OKz7InuVFqaTG1vBD-6" value="">
+          <mxGeometry height="100" relative="1" width="100" as="geometry">
+            <mxPoint x="450" y="610" as="sourcePoint" />
+            <mxPoint x="550" y="510" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Pl8Seych6Xkox5dGPjWd-8" connectable="0" parent="Pl8Seych6Xkox5dGPjWd-6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="1 : N · operation_id" vertex="1">
+          <mxGeometry relative="1" x="0.0697" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="tWNYszzuQCQoxiu7Fam9" name="Доступ и аудит">
+    <mxGraphModel dx="1729" dy="957" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="wbsNncrp0giWdtRTqvbO-1" parent="1" style="whiteSpace=wrap;html=1;align=left;" value="&lt;div&gt;users&lt;/div&gt;&lt;div&gt;id INT AI PK&lt;/div&gt;&lt;div&gt;login VARCHAR(64) NOT NULL UNIQUE&lt;/div&gt;&lt;div&gt;password_hash VARCHAR(300) NOT NULL&lt;/div&gt;&lt;div&gt;full_name VARCHAR(160) NOT NULL&lt;/div&gt;&lt;div&gt;role ENUM(&#39;Administrator&#39;,&#39;User&#39;) NOT NULL&lt;/div&gt;&lt;div&gt;failed_attempts INT NOT NULL DEFAULT 0 CHECK(failed_attempts BETWEEN 0 AND 3)&lt;/div&gt;&lt;div&gt;blocked BOOLEAN NOT NULL DEFAULT FALSE&lt;/div&gt;" vertex="1">
+          <mxGeometry height="140" width="280" x="10" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="wbsNncrp0giWdtRTqvbO-2" parent="1" style="whiteSpace=wrap;html=1;align=left;" value="&lt;div&gt;orders&lt;/div&gt;&lt;div&gt;id INT AI PK&lt;/div&gt;&lt;div&gt;customer_id VARCHAR(32) NOT NULL FK&lt;/div&gt;&lt;div&gt;created_by INT NOT NULL FK&lt;/div&gt;&lt;div&gt;status ENUM(&#39;Новый&#39;,&#39;В производстве&#39;,&#39;Завершён&#39;) NOT NULL DEFAULT &#39;Новый&#39;&lt;/div&gt;&lt;div&gt;created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP&lt;/div&gt;&lt;div&gt;FK customer_id → customers.id&lt;/div&gt;&lt;div&gt;FK created_by → users.id&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="450" x="360" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="wbsNncrp0giWdtRTqvbO-3" parent="1" style="whiteSpace=wrap;html=1;align=left;" value="&lt;div&gt;order_audit&lt;/div&gt;&lt;div&gt;id INT AI PK&lt;/div&gt;&lt;div&gt;order_id INT NOT NULL (без FK)&lt;/div&gt;&lt;div&gt;old_status VARCHAR(30)&lt;/div&gt;&lt;div&gt;new_status VARCHAR(30) NOT NULL&lt;/div&gt;&lt;div&gt;changed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP&lt;/div&gt;&lt;div&gt;order_id: исторический код, без FK&lt;/div&gt;" vertex="1">
+          <mxGeometry height="130" width="260" x="20" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="NtRnQitTOyVjq_DKpt0G-1" edge="1" parent="1" source="wbsNncrp0giWdtRTqvbO-1" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.999;exitY=0.41;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="wbsNncrp0giWdtRTqvbO-2" value="">
+          <mxGeometry height="100" relative="1" width="100" as="geometry">
+            <mxPoint x="390" y="530" as="sourcePoint" />
+            <mxPoint x="490" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NtRnQitTOyVjq_DKpt0G-2" connectable="0" parent="NtRnQitTOyVjq_DKpt0G-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="1 : N · created_by" vertex="1">
+          <mxGeometry relative="1" x="0.0287" y="4" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
